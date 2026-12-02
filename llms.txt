@@ -1,0 +1,33 @@
+# Apex Digital
+
+> Multi-page digital marketing, technical SEO, paid media, conversion web engineering, and brand creative agency website template.
+
+## Core Services
+
+- [SEO Services](https://agency-site.example/search-engine-optimization/): Technical SEO, on-page architecture, local map pack optimisation, topical content clusters, and AI search readiness.
+- [Google Ads Management](https://agency-site.example/google-ads/): High-intent Search, Shopping, Display, YouTube, and Performance Max campaigns with GA4 conversion tracking.
+- [Meta Ads & Performance Social](https://agency-site.example/digital-marketing/): Facebook and Instagram acquisition campaigns, messaging funnels, creative testing, and server-side CAPI tracking.
+- [Web Design & Development](https://agency-site.example/web-design-and-development/): Core Web Vitals-optimised WordPress, Shopify, WooCommerce, and custom Next.js builds.
+- [Graphic Design & Branding](https://agency-site.example/graphic-design/): Brand identity systems, logos, packaging, pitch decks, and high-CTR ad creatives.
+- [Social Media Marketing](https://agency-site.example/social-media-marketing/): Content calendars, short-form video, LinkedIn B2B, and community growth.
+
+## Company & Coverage
+
+- [Home](https://agency-site.example/): Agency overview, six growth engines, execution process, leadership team, and audit intake.
+- [About Apex Digital](https://agency-site.example/about-us/): Senior agency team, accountability standards, and delivery model.
+- [Areas We Serve](https://agency-site.example/areas/): Regional hubs and interactive 3D market coverage globe.
+- [Contact Us](https://agency-site.example/contact-us/): Project brief and audit request channels (hello@agency-site.example).
+
+## Guides & Playbooks
+
+- [Blog Hub](https://agency-site.example/blog/): Growth playbooks covering technical SEO, CRO, Google Ads, and Meta Ads.
+- [SEO Growth Guide](https://agency-site.example/blog/malaysia-seo-growth-guide/): Commercial intent mapping, Core Web Vitals, local search, multilingual structure, and AI search readiness.
+- [Website Lead Generation Guide](https://agency-site.example/blog/website-lead-generation-malaysia/): Above-the-fold clarity, mobile conversion paths, trust signals, and GA4 event tracking.
+- [Facebook & Meta Ads Guide](https://agency-site.example/blog/facebook-ads-malaysia-guide/): Funnel objectives, messaging vs landing pages, creative sprints, and server-side CAPI tracking.
+
+## Optional
+
+- [Privacy Policy](https://agency-site.example/privacy-policy/)
+- [Terms & Conditions](https://agency-site.example/terms-conditions/)
+- [Refund Policy](https://agency-site.example/refund-policy/)
+- [XML Sitemap](https://agency-site.example/sitemap.xml)
