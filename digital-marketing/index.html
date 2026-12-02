@@ -812,48 +812,7 @@
 <script defer="" src="../assets/js/site-config.min.js"></script>
 <script defer="" src="../assets/js/main.min.js"></script>
 <script>
-// Lenis + GSAP Smooth Scrolling Setup
 document.addEventListener('DOMContentLoaded', () => {
-  if (typeof Lenis !== 'undefined') {
-    const lenis = new Lenis({
-      lerp: 0.09,
-      duration: 1.2,
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 2.0,
-      autoResize: true
-    });
-
-    if (typeof gsap !== 'undefined') {
-      if (typeof ScrollTrigger !== 'undefined') {
-        lenis.on('scroll', ScrollTrigger.update);
-      }
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const hash = this.getAttribute('href');
-        if (hash && hash !== '#' && hash.length > 1) {
-          const target = document.querySelector(hash);
-          if (target) {
-            e.preventDefault();
-            lenis.scrollTo(target, { offset: -70 });
-          }
-        }
-      });
-    });
-  }
-
   // Interactive Platform Tabs
   const tabBtns = document.querySelectorAll('.meta-goals__tab-btn');
   const tabPanels = {
