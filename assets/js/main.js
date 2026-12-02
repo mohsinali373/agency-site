@@ -121,15 +121,9 @@
 
   function onScroll() {
     var y = window.scrollY;
-    var scrollingDown = y > lastScrollY + 3;
-    var scrollingUp = y < lastScrollY - 3;
 
     if (header) {
       header.classList.toggle('is-scrolled', y > 10);
-      if (!root.classList.contains('drawer-open')) {
-        if (y > 600 && scrollingDown) header.classList.add('is-hidden');
-        else if (scrollingUp) header.classList.remove('is-hidden');
-      }
     }
 
     if (y <= 10) {
