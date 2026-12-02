@@ -41,20 +41,22 @@
   var lenis = window.__smLenis || null;
   var scheduleScrub = function () {};
   if (animate && finePointer && window.Lenis && !lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    window.__smLenis = lenis;
-    if (typeof window.ScrollTrigger !== 'undefined') {
-      lenis.on('scroll', window.ScrollTrigger.update);
-    }
-    lenis.on('scroll', function () {
-      onScroll();
-      scheduleScrub();
-    });
-    var lenisRaf = function (time) {
-      lenis.raf(time);
+    try {
+      lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
+      window.__smLenis = lenis;
+      var lenisRaf = function (time) {
+        lenis.raf(time);
+        requestAnimationFrame(lenisRaf);
+      };
       requestAnimationFrame(lenisRaf);
-    };
-    requestAnimationFrame(lenisRaf);
+      lenis.on('scroll', function () {
+        if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.update();
+        onScroll();
+        scheduleScrub();
+      });
+    } catch (err) {
+      lenis = null;
+    }
   }
 
   function scrollToSection(target) {

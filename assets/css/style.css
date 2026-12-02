@@ -593,7 +593,10 @@ body { padding-bottom: 80px; } }
 .faq-item[open] summary::after { content: '−'; }
 .faq-item__body { padding: 0 22px 18px; color: var(--ink-muted); font-size: 15.5px; line-height: 1.65; }
 
-/* Lightweight CSS reveal & marquee */
+/* Lightweight CSS reveal, Lenis safety & marquee */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 @keyframes mqLeft { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-33.3333%, 0, 0); } }
 @keyframes mqRight { from { transform: translate3d(-33.3333%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 .mq.is-run .mq__track { animation: mqLeft 34s linear infinite; }
