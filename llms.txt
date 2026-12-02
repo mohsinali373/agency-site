@@ -1,29 +1,29 @@
 # Apex Digital
 
-> Multi-page digital marketing, technical SEO, paid media, conversion web engineering, and brand creative agency website template.
+> Malaysia-focused SEO, AI search visibility (GEO/AEO), paid media, conversion web design, and brand creative agency serving Kuala Lumpur, Selangor, Penang, Johor Bahru, and international markets.
 
 ## Core Services
 
-- [SEO Services](https://agency-site.example/search-engine-optimization/): Technical SEO, on-page architecture, local map pack optimisation, topical content clusters, and AI search readiness.
+- [SEO Services Malaysia](https://agency-site.example/search-engine-optimization/): Technical SEO, on-page architecture, Google Maps local SEO, topical content clusters, and AI search optimisation.
 - [Google Ads Management](https://agency-site.example/google-ads/): High-intent Search, Shopping, Display, YouTube, and Performance Max campaigns with GA4 conversion tracking.
-- [Meta Ads & Performance Social](https://agency-site.example/digital-marketing/): Facebook and Instagram acquisition campaigns, messaging funnels, creative testing, and server-side CAPI tracking.
+- [Meta Ads & Performance Social](https://agency-site.example/digital-marketing/): Facebook and Instagram acquisition campaigns, Click-to-WhatsApp funnels, creative testing, and Meta Conversions API (CAPI).
 - [Web Design & Development](https://agency-site.example/web-design-and-development/): Core Web Vitals-optimised WordPress, Shopify, WooCommerce, and custom Next.js builds.
 - [Graphic Design & Branding](https://agency-site.example/graphic-design/): Brand identity systems, logos, packaging, pitch decks, and high-CTR ad creatives.
-- [Social Media Marketing](https://agency-site.example/social-media-marketing/): Content calendars, short-form video, LinkedIn B2B, and community growth.
+- [Social Media Marketing](https://agency-site.example/social-media-marketing/): Content calendars, Reels, TikTok, LinkedIn B2B, and Xiaohongshu (XHS) growth.
 
 ## Company & Coverage
 
-- [Home](https://agency-site.example/): Agency overview, six growth engines, execution process, leadership team, and audit intake.
-- [About Apex Digital](https://agency-site.example/about-us/): Senior agency team, accountability standards, and delivery model.
-- [Areas We Serve](https://agency-site.example/areas/): Regional hubs and interactive 3D market coverage globe.
-- [Contact Us](https://agency-site.example/contact-us/): Project brief and audit request channels (hello@agency-site.example).
+- [Home](https://agency-site.example/): Agency overview, six growth engines, execution process, leadership team, and free audit intake.
+- [About Apex Digital](https://agency-site.example/about-us/): Senior agency team, accountability standards, and Malaysia-first delivery model.
+- [Areas We Serve](https://agency-site.example/areas/): Coverage across Kuala Lumpur, Selangor, Penang, Johor Bahru, East Malaysia, and global hubs.
+- [Contact Us](https://agency-site.example/contact-us/): Free SEO and digital marketing audit intake via WhatsApp, phone (+00 000 000 0000), and email (info@agency-site.example).
 
 ## Guides & Playbooks
 
-- [Blog Hub](https://agency-site.example/blog/): Growth playbooks covering technical SEO, CRO, Google Ads, and Meta Ads.
-- [SEO Growth Guide](https://agency-site.example/blog/malaysia-seo-growth-guide/): Commercial intent mapping, Core Web Vitals, local search, multilingual structure, and AI search readiness.
-- [Website Lead Generation Guide](https://agency-site.example/blog/website-lead-generation-malaysia/): Above-the-fold clarity, mobile conversion paths, trust signals, and GA4 event tracking.
-- [Facebook & Meta Ads Guide](https://agency-site.example/blog/facebook-ads-malaysia-guide/): Funnel objectives, messaging vs landing pages, creative sprints, and server-side CAPI tracking.
+- [Blog Hub](https://agency-site.example/blog/): Growth playbooks covering Malaysian SEO, CRO, Google Ads, and Meta Ads.
+- [How to Grow Your Business in Malaysia with SEO](https://agency-site.example/blog/malaysia-seo-growth-guide/): Commercial intent mapping, Core Web Vitals, Google Maps, multilingual SEO, and AI search readiness.
+- [How to Generate More Unique Leads on Your Website](https://agency-site.example/blog/website-lead-generation-malaysia/): Above-the-fold clarity, mobile WhatsApp conversion paths, trust signals, and GA4 event tracking.
+- [Facebook & Meta Ads Guide for Malaysia](https://agency-site.example/blog/facebook-ads-malaysia-guide/): Funnel objectives, Click-to-WhatsApp vs landing pages, creative sprints, and server-side CAPI tracking.
 
 ## Optional
 

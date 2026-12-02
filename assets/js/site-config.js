@@ -11,16 +11,16 @@
  * =========================================================================
  */
 window.SITE_CONFIG = {
-  // 1. Raw Phone / WhatsApp number (digits only, e.g. "0000000000")
+  // 1. Raw Phone / WhatsApp number (digits only, e.g. "000000000000")
   // Used in: tel: links, https://wa.me/ links, and WhatsApp form submissions
-  phoneRaw: "0000000000",
+  phoneRaw: "000000000000",
 
   // 2. International phone number shown to Malaysia and overseas visitors
   // Used in: Header, drawer menu, footer, contact cards, and call buttons
-  phoneDisplay: "+00 000 000 0000",
+  phoneDisplay: "+00\u00A0000\u00A0000\u00A00000",
 
   // 3. Primary Business Email Address
-  email: "hello@agency-site.example",
+  email: "info@agency-site.example",
 
   // 4. Service-area statement (no unsupported city-level office claim)
   address: "Serving businesses across Malaysia",
@@ -48,90 +48,79 @@ window.SITE_CONFIG = {
     // 1. Update all tel: links and their visible text
     var telLinks = document.querySelectorAll('a[href^="tel:"]');
     telLinks.forEach(function (a) {
-      a.href = telHref;
-
-      // Update inner <b> tag if present (e.g. <b>+00 000 000 0000</b>)
+      if (a.getAttribute('href') !== telHref) a.href = telHref;
       var b = a.querySelector('b');
-      if (b) {
+      if (b && b.textContent !== cfg.phoneDisplay) {
         b.textContent = cfg.phoneDisplay;
-      } else {
-        // Inspect text nodes to replace phone digits
+      } else if (!b) {
         for (var i = 0; i < a.childNodes.length; i++) {
           var node = a.childNodes[i];
-          if (node.nodeType === 3 && /\d{3,}/.test(node.nodeValue)) {
+          if (node.nodeType === 3 && /\d{3,}/.test(node.nodeValue) && node.nodeValue.trim() !== cfg.phoneDisplay.replace(/\u00A0/g, ' ').trim() && node.nodeValue !== ' ' + cfg.phoneDisplay) {
             node.nodeValue = ' ' + cfg.phoneDisplay;
           }
         }
       }
-
-      // Update aria-label if present (include optional leading '+' so repeated runs stay clean)
       var aria = a.getAttribute('aria-label');
       if (aria && /\d{3,}/.test(aria)) {
-        a.setAttribute('aria-label', aria.replace(/\+?\d[\d\s-]{5,}\d/, cfg.phoneDisplay));
+        var nextAria = aria.replace(/\+?\d[\d\s-]{5,}\d/, cfg.phoneDisplay);
+        if (nextAria !== aria) a.setAttribute('aria-label', nextAria);
       }
     });
 
-    // 2. Update visible phone display elements
     var phoneDisplays = document.querySelectorAll('[data-phone-display], .cinfo__val--phone, .ph-call__num, .callbox b');
     phoneDisplays.forEach(function (el) {
-      el.textContent = cfg.phoneDisplay;
+      if (el.textContent !== cfg.phoneDisplay) el.textContent = cfg.phoneDisplay;
     });
 
-    // 3. Update all WhatsApp buttons and links (data-wa, href="https://wa.me/...")
     var waLinks = document.querySelectorAll('a[data-wa], a[href*="wa.me"]');
     waLinks.forEach(function (link) {
       var msg = link.getAttribute('data-wa');
+      var targetHref = null;
       if (msg) {
-        link.href = waBase + '?text=' + encodeURIComponent(msg);
+        targetHref = waBase + '?text=' + encodeURIComponent(msg);
       } else if (link.href && link.href.indexOf('wa.me') !== -1) {
         try {
           var curUrl = new URL(link.href);
           var textParam = curUrl.searchParams.get('text');
-          link.href = waBase + (textParam ? '?text=' + encodeURIComponent(textParam) : '');
+          targetHref = waBase + (textParam ? '?text=' + encodeURIComponent(textParam) : '');
         } catch (e) {
-          link.href = waBase;
+          targetHref = waBase;
         }
       }
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      if (targetHref && link.getAttribute('href') !== targetHref) link.href = targetHref;
+      if (link.getAttribute('target') !== '_blank') link.target = '_blank';
+      if (link.getAttribute('rel') !== 'noopener noreferrer') link.rel = 'noopener noreferrer';
     });
 
-    // 4. Update all mailto: links and visible email text
     if (cfg.email) {
-      var mailLinks = document.querySelectorAll('a[href^="mailto:"]');
-      mailLinks.forEach(function (a) {
-        a.href = 'mailto:' + cfg.email;
+      var mailHref = 'mailto:' + cfg.email;
+      document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+        if (a.getAttribute('href') !== mailHref) a.href = mailHref;
         for (var i = 0; i < a.childNodes.length; i++) {
           var node = a.childNodes[i];
-          if (node.nodeType === 3 && node.nodeValue.indexOf('@') !== -1) {
+          if (node.nodeType === 3 && node.nodeValue.indexOf('@') !== -1 && node.nodeValue.trim() !== cfg.email) {
             node.nodeValue = ' ' + cfg.email;
           }
         }
       });
     }
 
-    // 5. Keep every visible location statement aligned with the service area.
     document.querySelectorAll('.util__l span, .drawer__contact span, .ft__contact span').forEach(function (el) {
       if (el.querySelector('svg')) {
         Array.from(el.childNodes).forEach(function (node) {
-          if (node.nodeType === 3) node.nodeValue = ' ' + cfg.address;
+          if (node.nodeType === 3 && node.nodeValue.trim() !== cfg.address) node.nodeValue = ' ' + cfg.address;
         });
-      } else {
+      } else if (el.textContent !== cfg.address) {
         el.textContent = cfg.address;
       }
     });
   }
 
-  // Execute immediately if DOM ready, or on DOMContentLoaded
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', syncSiteContact);
   } else {
     syncSiteContact();
   }
 
-  // Also hook into window load as safety
-  window.addEventListener('load', syncSiteContact);
-
-  // Expose globally
   window.syncSiteContact = syncSiteContact;
 })();

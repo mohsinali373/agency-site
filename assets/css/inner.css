@@ -83,14 +83,15 @@
 @media (min-width: 640px) { .qc3 { grid-template-columns: repeat(3, 1fr); } }
 .coverage-note { margin-top: 24px; padding: 20px 22px; border-radius: 18px; color: var(--ink-muted); background: var(--white); box-shadow: inset 0 0 0 1px var(--line-light); }
 .coverage-note strong { color: var(--ink); }
-.qc { display: grid; gap: 14px; align-content: start; padding: 28px 24px; border-radius: 24px; background: var(--white); box-shadow: var(--shadow), inset 0 0 0 1px var(--line-light); text-decoration: none; color: var(--ink); transition: transform .5s var(--ease), box-shadow .5s; }
+.qc { position: relative; display: grid; gap: 14px; align-content: start; padding: 28px 24px; border-radius: 24px; background: var(--white); box-shadow: var(--shadow), inset 0 0 0 1px var(--line-light); text-decoration: none; color: var(--ink); transition: transform .5s var(--ease), box-shadow .5s; }
 .qc:hover { transform: translateY(-6px); box-shadow: 0 36px 64px -30px rgba(254,60,0,.35), inset 0 0 0 1.5px var(--orange); }
 .qc__ic { width: 52px; height: 52px; border-radius: 14px; background: rgba(254,60,0,.1); display: grid; place-items: center; color: var(--orange); }
 .qc__ic .ic { width: 24px; height: 24px; }
 .qc__label { font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-muted); }
 .qc h3 { font-size: 19px; letter-spacing: -0.01em; }
 .qc p { font-size: 14.5px; color: var(--ink-muted); line-height: 1.55; }
-.qc__val { font-size: 16px; font-weight: 600; color: var(--ink); word-break: break-word; }
+.qc__val { font-size: 16px; font-weight: 600; color: var(--ink); word-break: break-word; text-decoration: none; }
+.qc a.qc__val::after { content: ''; position: absolute; inset: 0; }
 
 /* Active nav highlight for current inner page */
 .hdr__nav a[aria-current="page"] { color: var(--ink); }
@@ -3140,6 +3141,7 @@ details[open] .ga-acc__arr2 { transform: rotate(45deg); background: var(--orange
   margin-bottom: 35px;
 }
 .meta-hero__call {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -3151,6 +3153,8 @@ details[open] .ga-acc__arr2 { transform: rotate(45deg); background: var(--orange
   box-shadow: 0 4px 16px rgba(10, 11, 13, 0.05);
   transition: all 0.25s ease;
 }
+.meta-hero__call a { color: inherit; text-decoration: none; }
+.meta-hero__call a::after { content: ''; position: absolute; inset: 0; }
 .meta-hero__call:hover {
   border-color: var(--orange);
   transform: translateY(-2px);
@@ -6923,9 +6927,9 @@ details[open] > .sm-acc-summary .sm-acc-arr {
   display: inline-block;
   font-size: 11px; font-weight: 700;
   letter-spacing: 1.8px; text-transform: uppercase;
-  color: var(--orange);
+  color: #c92a00;
   background: rgba(254,60,0,.08);
-  border: 1px solid rgba(254,60,0,.18);
+  border: 1px solid rgba(254,60,0,.22);
   border-radius: 50px;
   padding: 6px 16px;
   margin-bottom: 24px;
@@ -6934,13 +6938,13 @@ details[open] > .sm-acc-summary .sm-acc-arr {
   display: inline-block;
   font-size: 11px; font-weight: 700;
   letter-spacing: 1.8px; text-transform: uppercase;
-  color: var(--orange);
+  color: #c92a00;
   margin-bottom: 14px;
 }
 .seo2-btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--orange);
-  color: #fff;
+  color: var(--ink);
   font-size: 15px; font-weight: 600;
   padding: 14px 28px;
   border-radius: 10px;
@@ -6951,9 +6955,9 @@ details[open] > .sm-acc-summary .sm-acc-arr {
 .seo2-btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 32px rgba(254,60,0,.32);
-  background: #d93200;
+  background: #ff541f;
 }
-.seo2-btn-primary .ic { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.2; }
+.seo2-btn-primary .ic { width: 18px; height: 18px; stroke: var(--ink); fill: none; stroke-width: 2.2; }
 .seo2-btn-ghost {
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--ink);
@@ -7077,7 +7081,7 @@ details[open] > .sm-acc-summary .sm-acc-arr {
 }
 .seo2-bar__stat span {
   font-size: 11px; font-weight: 500;
-  color: rgba(255,255,255,.45);
+  color: rgba(255,255,255,.72);
   letter-spacing: .5px;
   text-transform: uppercase;
   margin-top: 3px;
@@ -7212,7 +7216,7 @@ details[open] > .sm-acc-summary .sm-acc-arr {
 .seo2-process__step--accent .seo2-process__badge {
   background: var(--orange);
   border-color: var(--orange);
-  color: #fff;
+  color: var(--ink);
   box-shadow: 0 8px 24px rgba(254,60,0,.32);
 }
 .seo2-process__line {
@@ -7382,7 +7386,7 @@ details[open] > .sm-acc-summary .sm-acc-arr {
 }
 .seo2-svc-row__num {
   font-size: 13px; font-weight: 800;
-  color: rgba(10,14,39,.22);
+  color: rgba(10,14,39,.68);
   letter-spacing: 1.2px;
   line-height: 1;
   min-width: 28px;
@@ -7457,7 +7461,7 @@ details[open] > .sm-acc-summary .sm-acc-arr {
   font: inherit;
   font-size: 12px; font-weight: 700;
   letter-spacing: 1.2px; text-transform: uppercase;
-  color: rgba(10,14,39,.5);
+  color: rgba(10,14,39,.72);
   background: transparent;
   border: 0;
   border-radius: 20px 20px 0 0;
@@ -7518,7 +7522,7 @@ details[open] > .sm-acc-summary .sm-acc-arr {
 .seo2-why__wh span {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 11px; font-weight: 600;
-  color: rgba(10,14,39,.6);
+  color: rgba(10,14,39,.72);
   border: 1px solid rgba(10,14,39,.12);
   border-radius: 50px;
   padding: 4px 11px;
@@ -7539,7 +7543,7 @@ details[open] > .sm-acc-summary .sm-acc-arr {
 @keyframes seo2WhyDraw { to { stroke-dashoffset: 0; } }
 .seo2-why__axis {
   display: flex; justify-content: space-between;
-  font-size: 11px; color: rgba(10,14,39,.42);
+  font-size: 11px; color: rgba(10,14,39,.68);
   margin-top: 10px;
 }
 
@@ -7870,8 +7874,8 @@ details[open] > .sm-acc-summary .sm-acc-arr {
   object-fit: cover;
   border: 5px solid var(--ink);
 }
-.seo2-tst__card b { font-size: 56px; font-weight: 800; letter-spacing: -2px; line-height: 1; margin-bottom: 8px; }
-.seo2-tst__card span { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.85); max-width: 170px; }
+.seo2-tst__card b { font-size: 56px; font-weight: 800; letter-spacing: -2px; line-height: 1; margin-bottom: 8px; color: var(--ink); }
+.seo2-tst__card span { font-size: 14px; line-height: 1.4; color: var(--ink); font-weight: 600; max-width: 170px; }
 
 .seo2-tst__bar {
   grid-area: bar;
